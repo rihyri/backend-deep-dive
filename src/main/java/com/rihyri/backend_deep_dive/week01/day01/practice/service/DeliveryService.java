@@ -6,34 +6,29 @@ import org.springframework.stereotype.Service;
 @Service
 public class DeliveryService {
 
-    static final int default_delivery_fee = 3000;
-    static final int remote_area_fee = 2000;
+    private static final int FREE_DELIVERY_THRESHOLD = 50_000;
+    private static final int DEFAULT_DELIVERY_FEE = 3_000;
+    private static final int REMOTE_AREA_FEE  = 2_000;
 
     public DeliveryDto calcFee(int orderAmount, boolean remoteArea) {
 
-        if (orderAmount < 0) {
-            throw new RuntimeException("주문 금액은 0원 이상이어야 합니다.");
-        }
-
         int deliveryFee = calcDeliveryFee(orderAmount, remoteArea);
 
-        DeliveryDto result = new DeliveryDto(orderAmount, remoteArea, deliveryFee, orderAmount + deliveryFee);
-
-        return result;
+        return new DeliveryDto(orderAmount, remoteArea, deliveryFee, orderAmount + deliveryFee);
     }
 
     private int calcDeliveryFee(int orderAmount, boolean remoteArea) {
 
-        int deliverFee = 0;
+        int deliveryFee = 0;
 
-        if (orderAmount < 50000) {
-            deliverFee += default_delivery_fee;
+        if (orderAmount < FREE_DELIVERY_THRESHOLD) {
+            deliveryFee += DEFAULT_DELIVERY_FEE;
         }
 
         if (remoteArea) {
-            deliverFee += remote_area_fee;
+            deliveryFee += REMOTE_AREA_FEE;
         }
 
-        return deliverFee;
+        return deliveryFee;
     }
 }
