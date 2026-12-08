@@ -15,12 +15,8 @@ public class DeliveryController {
 
     private final DeliveryService deliveryService;
 
-    /*public DeliveryController(DeliveryService deliveryService) {
-        this.deliveryService = deliveryService;
-    }*/
-
     @GetMapping("/fee")
-    public DeliveryDto check_fee(@RequestParam int orderAmount, @RequestParam boolean remoteArea) {
-        return deliveryService.calc_fee(orderAmount, remoteArea);
+    public DeliveryDto checkFee(@RequestParam int orderAmount, @RequestParam(defaultValue = "false") boolean remoteArea) {
+        return deliveryService.calcFee(orderAmount, remoteArea);
     }
 }
