@@ -11,10 +11,6 @@ import java.util.List;
 
 public interface BookRepository extends JpaRepository<Book, Long> {
 
-    Optional<Book> findById(Long id);
-
-    List<Book> findAll();
-
     List<Book> findByCategoryOrderByCreatedAtDesc(String category);
 
     @Query("SELECT b FROM Book b WHERE b.category = :category order by b.createdAt DESC")
