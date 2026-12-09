@@ -17,22 +17,22 @@ public class Book {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
 
     @Column(nullable = false, length = 100)
-    String title;
+    private String title;
 
     @Column(nullable = false, length = 50)
-    String author;
+    private String author;
 
     @Column(nullable = false, length = 20, unique = true)
-    String isbn;
+    private String isbn;
 
     @Column(nullable = false, length = 30)
-    String category;
+    private String category;
 
     @CreationTimestamp
-    LocalDateTime createdAt;
+    private LocalDateTime createdAt;
 
     @Builder
     public Book(
