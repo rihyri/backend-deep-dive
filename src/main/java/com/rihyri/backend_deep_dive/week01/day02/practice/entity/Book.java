@@ -32,6 +32,7 @@ public class Book {
     private String category;
 
     @CreationTimestamp
+    @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     @Builder

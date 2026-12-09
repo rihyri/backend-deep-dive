@@ -4,7 +4,10 @@ import com.rihyri.backend_deep_dive.week01.day02.practice.dto.BookDto;
 import com.rihyri.backend_deep_dive.week01.day02.practice.entity.Book;
 import com.rihyri.backend_deep_dive.week01.day02.practice.repository.BookRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
 import java.util.List;
 
 @Service
@@ -29,7 +32,10 @@ public class BookService {
     public Book findById(Long id) {
 
         return bookRepository.findById(id).orElseThrow(
-                () -> new IllegalArgumentException("ID와 일치하는 도서를 찾을 수 없습니다.")
+                () -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "ID와 일치하는 도서를 찾을 수 없습니다."
+                )
         );
     }
 

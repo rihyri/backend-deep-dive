@@ -17,11 +17,11 @@ public class BookDto {
 
     @NotBlank(message = "ISBN은 필수입니다.")
     @Size(max = 20)
-    private String isbn;
+    private final String isbn;
 
     @NotBlank(message = "카테고리는 필수입니다.")
     @Size(max = 30)
-    private String category;
+    private final String category;
 
     public BookDto(String title, String author, String isbn, String category) {
         this.title = title;
