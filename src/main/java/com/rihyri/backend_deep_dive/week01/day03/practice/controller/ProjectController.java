@@ -1,6 +1,9 @@
 package com.rihyri.backend_deep_dive.week01.day03.practice.controller;
 
+import com.rihyri.backend_deep_dive.week01.day03.practice.dto.DepartmentDto;
+import com.rihyri.backend_deep_dive.week01.day03.practice.dto.EmployeeProjectsResponse;
 import com.rihyri.backend_deep_dive.week01.day03.practice.dto.ProjectMemberDto;
+import com.rihyri.backend_deep_dive.week01.day03.practice.dto.ProjectMembersResponse;
 import com.rihyri.backend_deep_dive.week01.day03.practice.entity.Department;
 import com.rihyri.backend_deep_dive.week01.day03.practice.entity.ProjectMember;
 import com.rihyri.backend_deep_dive.week01.day03.practice.repository.ProjectMemberRepository;
@@ -22,7 +25,7 @@ public class ProjectController {
 
     // 부서 소속 직원 조회
     @GetMapping("/departments/{id}/employees")
-    public Department searchEmployee(@PathVariable Long id) {
+    public DepartmentDto searchEmployee(@PathVariable Long id) {
         return departmentService.findByDepartmentId(id);
     }
 
@@ -34,13 +37,13 @@ public class ProjectController {
 
     // 프로젝트 참여 직원 조회
     @GetMapping("/projects/{id}/members")
-    public List<ProjectMember> findEmployeeByProjectId(Long id) {
+    public ProjectMembersResponse findEmployeeByProjectId(@PathVariable Long id) {
         return projectMemberService.findAllByProjectId(id);
     }
 
     // 직원의 참여 프로젝트 조회
     @GetMapping("/employees/{id}/projects")
-    public List<ProjectMember> findProjectByEmployeeId(Long id) {
+    public EmployeeProjectsResponse findProjectByEmployeeId(@PathVariable Long id) {
         return projectMemberService.findAllByEmployeeId(id);
     }
 }
